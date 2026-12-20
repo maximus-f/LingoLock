@@ -1,4 +1,5 @@
 import SwiftUI
+import WidgetKit
 import WordFramework
 
 struct VocabularySheet: View {
@@ -91,13 +92,8 @@ struct WidgetGuide: View {
                             Text("9:41")
                                 .font(.system(size: 54, weight: .medium, design: .rounded))
                                 .padding(.top, 16)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text(word.word)
-                                    .font(.headline)
-                                Text(word.definition)
-                                    .font(.subheadline)
-                            }
-                            .padding(.horizontal)
+                            WordWidgetFace(word: word, family: .accessoryRectangular, showTranslation: true)
+                                .frame(width: 154, height: 58)
                             TuscanHills()
                                 .frame(height: 86)
                         }
@@ -109,7 +105,7 @@ struct WidgetGuide: View {
                     step(1, "Touch and hold your Lock Screen. Unlock your iPhone if prompted.")
                     step(2, "Tap Customize, then choose the Lock Screen.")
                     step(3, "Tap the widget area below the clock and choose LingoLock.")
-                    step(4, "Pick the rectangular widget for both languages. Close the picker and tap Done.")
+                    step(4, "Pick the rectangular widget for both languages. To quiz yourself, tap it and turn off Show translation. Close the picker and tap Done.")
                     Divider()
                     Text("How words rotate")
                         .font(.system(.title2, design: .serif, weight: .semibold))

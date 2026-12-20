@@ -21,13 +21,14 @@ final class LingoLockUITestsLaunchTests: XCTestCase {
     func testWidgetOpensTheExactWord() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        let url = try XCTUnwrap(URL(string: "lingolock://word?id=il%20pane"))
+        let url = try XCTUnwrap(URL(string: "lingolock://word?id=la%20chiave"))
         app.open(url)
         let title = app.staticTexts["wordTitle"]
-        let isBread = NSPredicate(format: "label == %@", "il pane")
+        let isBread = NSPredicate(format: "label == %@", "la chiave")
         let expectedWord = XCTNSPredicateExpectation(predicate: isBread, object: title)
         wait(for: [expectedWord], timeout: 10)
-        XCTAssertEqual(app.staticTexts["definition"].label, "bread")
+        XCTAssertEqual(app.staticTexts["definition"].label, "key")
+        XCTAssertTrue(app.buttons["backToWidget"].exists)
     }
 
     @MainActor
