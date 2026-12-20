@@ -11,5 +11,9 @@ xcodebuild build "${project[@]}" -configuration Release \
 
 xcodebuild test "${project[@]}" \
     -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
-    -parallel-testing-enabled NO -skip-testing:LingoLockUITests \
+    -parallel-testing-enabled NO \
     -resultBundlePath "$results/Tests.xcresult" -quiet
+
+# Keep the two explicitly attached screens available for visual review.
+xcrun xcresulttool export attachments --path "$results/Tests.xcresult" \
+    --output-path "$results/Screenshots"

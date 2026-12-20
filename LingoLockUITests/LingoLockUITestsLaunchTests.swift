@@ -1,32 +1,40 @@
-//
-//  LingoLockUITestsLaunchTests.swift
-//  LingoLockUITests
-//
-//  Created by Max Fuligni on 8/26/24.
-//
-
 import XCTest
 
 final class LingoLockUITestsLaunchTests: XCTestCase {
-
-    override class var runsForEachTargetApplicationUIConfiguration: Bool {
-        true
-    }
-
-    override func setUpWithError() throws {
+    @MainActor
+    func testWidgetSetup() {
         continueAfterFailure = false
-    }
-
-    func testLaunch() throws {
         let app = XCUIApplication()
         app.launch()
+        let guide = app.buttons["openWidgetGuide"]
+        XCTAssertTrue(guide.waitForExistence(timeout: 10))
+        attachScreen(app, name: "Study")
+        guide.tap()
+        let done = app.buttons["Done"]
+        XCTAssertTrue(done.waitForExistence(timeout: 5))
+        attachScreen(app, name: "Widget guide")
+        done.tap()
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+    }
 
-        // Insert steps here to perform after app launch but before taking a screenshot,
-        // such as logging into a test account or navigating somewhere in the app
+    @MainActor
+    func testWidgetOpensTheExactWord() throws {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        let url = try XCTUnwrap(URL(string: "lingolock://word?id=il%20pane"))
+        app.open(url)
+        let title = app.staticTexts["wordTitle"]
+        let isBread = NSPredicate(format: "label == %@", "il pane")
+        let expectedWord = XCTNSPredicateExpectation(predicate: isBread, object: title)
+        wait(for: [expectedWord], timeout: 10)
+        XCTAssertEqual(app.staticTexts["definition"].label, "bread")
+    }
 
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = "Launch Screen"
-        attachment.lifetime = .keepAlways
-        add(attachment)
+    @MainActor
+    private func attachScreen(_ app: XCUIApplication, name: String) {
+        let image = XCTAttachment(screenshot: app.screenshot())
+        image.name = name
+        image.lifetime = .keepAlways
+        add(image)
     }
 }
