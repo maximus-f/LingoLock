@@ -1,17 +1,9 @@
-//
-//  LingoLockWidgetBundle.swift
-//  LingoLockWidget
-//
-//  Created by Max Fuligni on 9/5/24.
-//
-
-import WidgetKit
 import SwiftUI
+import WidgetKit
 
 @main
 struct LingoLockWidgetBundle: WidgetBundle {
     var body: some Widget {
         LingoLockWidget()
-        LingoLockWidgetLiveActivity()
     }
 }
