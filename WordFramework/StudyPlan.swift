@@ -1,7 +1,16 @@
 import Foundation
 
-/// The app and widget can independently ask about any hour, including hours
-/// in a future timeline. Only explicit feedback changes a learner's progress.
+public enum WordFrequency: Int, Codable, CaseIterable, Sendable {
+    case daily = 24
+    case everyTwelveHours = 12
+    case everySixHours = 6
+    case everyFourHours = 4
+    case everyTwoHours = 2
+    case hourlyReview = 1
+}
+
+/// Both the app and the widget can ask about any date in a future timeline.
+/// Only explicit feedback changes a learner's progress.
 public struct StudyPlan: Codable, Equatable, Sendable {
     private static let newWordsPerDay = 3
     private static let revisitDays = [0, 1, 3, 7, 15]
@@ -12,16 +21,55 @@ public struct StudyPlan: Codable, Equatable, Sendable {
         let streak: Int
     }
 
+    private struct Rotation: Codable, Equatable, Sendable {
+        let frequency: WordFrequency
+        let anchor: Date
+        let index: Int
+    }
+
     private let start: Date
+    // Plans saved before the frequency setting have only a start and ratings.
+    private var rotation: Rotation?
     private var ratings: [String: Rating] = [:]
 
-    public init(start: Date) {
+    public init(start: Date, frequency: WordFrequency = .daily) {
         self.start = start
+        rotation = Rotation(frequency: frequency, anchor: start, index: 0)
+    }
+
+    public var frequency: WordFrequency { rotation?.frequency ?? .daily }
+
+    public mutating func setFrequency(
+        _ frequency: WordFrequency, at date: Date, in words: [Word], calendar: Calendar = .current
+    ) {
+        guard self.frequency != frequency else { return }
+        // Keep the visible word when switching to a fixed schedule.
+        let current = word(at: date, in: words, calendar: calendar)
+        let index = current.flatMap { words.firstIndex(of: $0) } ?? 0
+        rotation = Rotation(frequency: frequency, anchor: date, index: index)
     }
 
     public func word(at date: Date, in words: [Word], calendar: Calendar = .current) -> Word? {
         guard !words.isEmpty else { return nil }
+        if frequency == .hourlyReview {
+            return hourlyReview(at: date, in: words, calendar: calendar)
+        }
 
+        // Local clock slots keep a word on screen for the whole calendar day,
+        // including 23- and 25-hour days. Practice never moves this schedule.
+        let anchor = rotation?.anchor ?? start
+        let days = calendar.dateComponents(
+            [.day], from: calendar.startOfDay(for: anchor), to: calendar.startOfDay(for: date)
+        ).day ?? 0
+        let hours = frequency.rawValue
+        let firstSlot = calendar.component(.hour, from: anchor) / hours
+        let currentSlot = calendar.component(.hour, from: date) / hours
+        let elapsed = max(0, days * (24 / hours) + currentSlot - firstSlot)
+        let firstIndex = max(0, rotation?.index ?? 0) % words.count
+        return words[(firstIndex + elapsed) % words.count]
+    }
+
+    private func hourlyReview(at date: Date, in words: [Word], calendar: Calendar) -> Word {
         let day = studyDay(at: date, calendar: calendar)
         let hour = calendar.component(.hour, from: date)
         let firstHour = day == 0 ? calendar.component(.hour, from: start) : 6

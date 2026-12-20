@@ -21,10 +21,18 @@ public struct StudyStore: Sendable {
     }
 
     public func rate(_ word: Word, remembered: Bool, at date: Date) -> StudyPlan? {
+        update { $0.rate(word, remembered: remembered, at: date) }
+    }
+
+    public func setFrequency(_ frequency: WordFrequency, at date: Date, in words: [Word]) -> StudyPlan? {
+        update { $0.setFrequency(frequency, at: date, in: words) }
+    }
+
+    private func update(_ change: (inout StudyPlan) -> Void) -> StudyPlan? {
         guard let file else { return nil }
         do {
             var plan = try loadOrCreate(file)
-            plan.rate(word, remembered: remembered, at: date)
+            change(&plan)
             try JSONEncoder().encode(plan).write(to: file, options: [
                 .atomic, .completeFileProtectionUntilFirstUserAuthentication
             ])

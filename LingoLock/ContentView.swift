@@ -2,6 +2,16 @@ import SwiftUI
 import WidgetKit
 import WordFramework
 
+private extension WordFrequency {
+    var title: String {
+        switch self {
+        case .daily: "Daily"
+        case .hourlyReview: "Hourly review"
+        default: "Every \(rawValue) hours"
+        }
+    }
+}
+
 struct ContentView: View {
     private enum Sheet: String, Identifiable {
         case vocabulary, guide
@@ -91,10 +101,10 @@ struct ContentView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { plan = StudyStore.shared.load() }
         }
-        .alert("Couldn’t save this review", isPresented: $saveFailed) {
+        .alert("Couldn’t save changes", isPresented: $saveFailed) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("Your schedule hasn’t changed. Try rating the word again.")
+            Text("Your schedule hasn’t changed. Please try again.")
         }
     }
 
@@ -126,13 +136,34 @@ struct ContentView: View {
 
     @ViewBuilder private var footer: some View {
         if card == .featured {
-            Button {
-                sheet = .guide
-            } label: {
-                Label("Add to Lock Screen", systemImage: "plus.rectangle.on.rectangle")
+            VStack(spacing: 2) {
+                Menu {
+                    Picker("Widget schedule", selection: Binding(get: { plan.frequency }, set: setFrequency)) {
+                        ForEach(WordFrequency.allCases, id: \.self) { frequency in
+                            Text(frequency.title).tag(frequency)
+                        }
+                    }
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: "clock")
+                        Text("Widget schedule")
+                        Text(plan.frequency.title).fontWeight(.semibold)
+                        Image(systemName: "chevron.up.chevron.down").font(.caption)
+                    }
+                    .font(.subheadline)
+                    .frame(minHeight: 44)
+                }
+                .accessibilityLabel("Widget schedule, \(plan.frequency.title)")
+                .accessibilityIdentifier("wordFrequency")
+
+                Button {
+                    sheet = .guide
+                } label: {
+                    Label("Add a widget", systemImage: "plus.rectangle.on.rectangle")
+                }
+                .accessibilityIdentifier("openWidgetGuide")
+                .frame(minHeight: 44)
             }
-            .accessibilityIdentifier("openWidgetGuide")
-            .frame(minHeight: 44)
         } else {
             Button {
                 select(.featured)
@@ -184,6 +215,16 @@ struct ContentView: View {
         self.card = card
     }
 
+    private func setFrequency(_ frequency: WordFrequency) {
+        guard frequency != plan.frequency else { return }
+        guard let updated = StudyStore.shared.setFrequency(frequency, at: .now, in: words) else {
+            saveFailed = true
+            return
+        }
+        plan = updated
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     private func rate(_ word: Word, remembered: Bool) {
         let now = Date()
         guard let updated = StudyStore.shared.rate(word, remembered: remembered, at: now) else {
@@ -192,7 +233,7 @@ struct ContentView: View {
         }
 
         plan = updated
-        WidgetCenter.shared.reloadAllTimelines()
+        if plan.frequency == .hourlyReview { WidgetCenter.shared.reloadAllTimelines() }
         lastRated = word
 
         // In practice, clear outstanding reviews before introducing a new word.

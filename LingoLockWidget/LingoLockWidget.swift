@@ -27,14 +27,13 @@ struct Provider: AppIntentTimelineProvider {
 
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<WordEntry> {
         let now = Date()
-        let dates = StudyPlan.timelineDates(from: now)
         let plan = StudyStore.shared.load()
+        let dates = plan.timelineDates(from: now)
         let words = WordManager.shared.words
         let entries = dates.map { date in
             WordEntry(date: date, word: plan.word(at: date, in: words) ?? WordEntry.sample,
                       showTranslation: configuration.showTranslation)
         }
-        // Keep another day of entries ready if iOS delays the reload.
         return Timeline(entries: entries, policy: .after(now.addingTimeInterval(24 * 3_600)))
     }
 }
@@ -58,7 +57,7 @@ struct LingoLockWidget: Widget {
             WordWidgetView(entry: $0)
         }
         .configurationDisplayName("Italian word")
-        .description("Review one word at a time. Tap to hear it and practice.")
+        .description("See a new Italian word each day. Change the pace in LingoLock.")
         .supportedFamilies([.accessoryRectangular, .accessoryInline, .accessoryCircular, .systemSmall, .systemMedium])
     }
 }
