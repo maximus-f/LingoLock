@@ -12,12 +12,28 @@ struct StudyStoreTests {
         let widget = StudyStore(directory: folder)
         let app = StudyStore(directory: folder)
         let initial = widget.load()
-        var plan = app.load()
-        #expect(plan == initial)
-        plan.rate(word, remembered: false, at: .now)
-        #expect(app.save(plan))
+        #expect(app.load() == initial)
+        let plan = try #require(app.rate(word, remembered: false, at: .now))
         #expect(widget.load() == plan)
         #expect(StudyStore(directory: folder).load().nextReview(for: word) != nil)
+    }
+
+    @Test func displayFallbackNeverReplacesReviewsWhenStorageRecovers() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = StudyStore(directory: folder)
+        let original = try #require(store.rate(word, remembered: true, at: .now))
+        let file = try #require(FileManager.default.contentsOfDirectory(
+            at: folder, includingPropertiesForKeys: nil).first)
+        let saved = try Data(contentsOf: file)
+        try Data().write(to: file)
+        #expect(store.load().nextReview(for: word) == nil)
+        try saved.write(to: file)
+        let other = Word(word: "oggi", definition: "today", example: "Oggi.", translation: "Today.")
+        let recovered = try #require(store.rate(other, remembered: false, at: .now))
+        #expect(recovered.nextReview(for: word) == original.nextReview(for: word))
+        #expect(recovered.nextReview(for: other) != nil)
     }
 
     @Test func corruptDataIsPreservedAndWriteFailureIsReported() throws {
@@ -30,10 +46,10 @@ struct StudyStoreTests {
         let file = try #require(contents.first)
         let corrupt = Data("partial".utf8)
         try corrupt.write(to: file)
-        let fallback = store.load()
-        #expect(!store.save(fallback))
+        _ = store.load()
+        #expect(store.rate(word, remembered: true, at: .now) == nil)
         #expect(try Data(contentsOf: file) == corrupt)
-        #expect(!StudyStore(directory: nil).save(fallback))
+        #expect(StudyStore(directory: nil).rate(word, remembered: true, at: .now) == nil)
     }
 
     @Test func timelineStartsImmediatelyAndCrossesDaylightSavingTime() throws {

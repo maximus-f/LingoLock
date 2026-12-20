@@ -61,7 +61,7 @@ struct ContentView: View {
                         }
                         footer
                     }
-                    .frame(maxWidth: 540, minHeight: min(geometry.size.height - 32, 800))
+                    .frame(maxWidth: 540, minHeight: max(0, min(geometry.size.height - 32, 800)))
                     .padding(.horizontal, 20)
                     .padding(.vertical, 16)
                     .frame(maxWidth: .infinity, minHeight: geometry.size.height)
@@ -186,9 +186,7 @@ struct ContentView: View {
 
     private func rate(_ word: Word, remembered: Bool) {
         let now = Date()
-        var updated = StudyStore.shared.load()
-        updated.rate(word, remembered: remembered, at: now)
-        guard StudyStore.shared.save(updated) else {
+        guard let updated = StudyStore.shared.rate(word, remembered: remembered, at: now) else {
             saveFailed = true
             return
         }
