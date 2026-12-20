@@ -15,7 +15,9 @@ Open LingoLock once on iOS 17.5 or later. You can then leave the app closed.
 - **Home Screen** — Touch and hold an empty area. Choose **Edit** → **Add Widget** (or **+**), search for LingoLock, pick a size, and tap **Add Widget**.
 - **Lock Screen** — Touch and hold the Lock Screen, choose **Customize**, and select the Lock Screen. Tap the widget area below the clock and choose **LingoLock**. Add the rectangular widget for a word and its meaning. To practice recall, tap the widget while editing and turn off **Show translation**. Close the picker and tap **Done**.
 
-The inline layout above the clock and the circular layout show just the Italian word. The rectangular layout and both Home Screen sizes can also show the English meaning.
+The rectangular Lock Screen widget pairs the Italian word with its English meaning and shows an Italian sentence underneath. Turning off **Show translation** keeps the sentence as a clue. If there isn't room for the full sentence at larger text sizes, tap the widget to read it in the app. [iOS adapts Lock Screen colors to your wallpaper](https://developer.apple.com/documentation/widgetkit/widgetrenderingmode/vibrant).
+
+The inline and circular layouts show just the Italian word. Both Home Screen sizes can show the English meaning, and the medium widget also shows the example.
 
 ## Choose a pace
 

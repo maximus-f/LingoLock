@@ -97,8 +97,8 @@ struct WidgetGuide: View {
                                 .padding(.top, 16)
                             WordWidgetFace(word: word, family: .accessoryRectangular, showTranslation: true)
                                 .dynamicTypeSize(.large)
-                                .fixedSize()
-                                .frame(minHeight: 54)
+                                .frame(width: 160, height: 64)
+                                .padding(.vertical, 6)
                             TuscanHills()
                                 .frame(height: 86)
                         }
@@ -109,8 +109,8 @@ struct WidgetGuide: View {
                     }
                     step(1, "Touch and hold your Lock Screen. Unlock your iPhone if prompted.")
                     step(2, "Tap Customize, then choose the Lock Screen.")
-                    step(3, "Tap the widget area below the clock and choose LingoLock.")
-                    step(4, "Pick the rectangular widget for both languages. To quiz yourself, tap it and turn off Show translation. Close the picker and tap Done.")
+                    step(3, "Tap the widget area under the clock or near the bottom of the screen and choose LingoLock.")
+                    step(4, "Choose the rectangle for an Italian example sentence. To hide the English meaning, tap the widget and turn off Show translation. Close the picker and tap Done.")
                     Divider()
                     heading("How words change")
                     Text("Both screens show the same word all day. The next word is scheduled for midnight, though iOS can refresh later. Choose Widget schedule on the main screen for faster changes.")
