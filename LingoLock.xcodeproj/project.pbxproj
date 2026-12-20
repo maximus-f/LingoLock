@@ -30,6 +30,8 @@
 		BBFC91F72C90EFCA000567C7 /* WordFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFC91E22C90EFCA000567C7 /* WordFramework.framework */; };
 		BBFC91F82C90EFCA000567C7 /* WordFramework.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = BBFC91E22C90EFCA000567C7 /* WordFramework.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		BBFC92022C90F159000567C7 /* WordManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFC92012C90F159000567C7 /* WordManager.swift */; };
+		FB3000000000000000000001 /* words.json in Resources */ = {isa = PBXBuildFile; fileRef = BBFC91D62C90E7D6000567C7 /* words.json */; };
+		FB3000000000000000000002 /* WordFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFC91E22C90EFCA000567C7 /* WordFramework.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -69,6 +71,13 @@
 			remoteInfo = LingoLock;
 		};
 		BBFC91F52C90EFCA000567C7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = BB1900372C7D215E0071D754 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = BBFC91E12C90EFCA000567C7;
+			remoteInfo = WordFramework;
+		};
+		FB3000000000000000000003 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = BB1900372C7D215E0071D754 /* Project object */;
 			proxyType = 1;
@@ -160,6 +169,7 @@
 			files = (
 				BBD260812C8A7D5600CEA3BF /* SwiftUI.framework in Frameworks */,
 				BBD260802C8A7D5600CEA3BF /* WidgetKit.framework in Frameworks */,
+				FB3000000000000000000002 /* WordFramework.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -383,6 +393,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				FB3000000000000000000004 /* PBXTargetDependency */,
 			);
 			name = LingoLockWidgetExtension;
 			productName = LingoLockWidgetExtension;
@@ -512,6 +523,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BBD2608C2C8A7D5700CEA3BF /* Assets.xcassets in Resources */,
+				FB3000000000000000000001 /* words.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -618,6 +630,11 @@
 			isa = PBXTargetDependency;
 			target = BBFC91E12C90EFCA000567C7 /* WordFramework */;
 			targetProxy = BBFC91F52C90EFCA000567C7 /* PBXContainerItemProxy */;
+		};
+		FB3000000000000000000004 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = BBFC91E12C90EFCA000567C7 /* WordFramework */;
+			targetProxy = FB3000000000000000000003 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -930,7 +947,7 @@
 		BBFC91FA2C90EFCA000567C7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;
@@ -965,7 +982,7 @@
 		BBFC91FB2C90EFCA000567C7 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
+				APPLICATION_EXTENSION_API_ONLY = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEFINES_MODULE = YES;

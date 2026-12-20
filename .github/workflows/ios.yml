@@ -1,0 +1,42 @@
+name: iOS
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  simulator:
+    name: iPhone build and tests
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build app and widget, then run tests
+        run: bash Scripts/ci-ios.sh
+      - name: Save test diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Test-results
+          path: ${{ runner.temp }}/Tests.xcresult
+          retention-days: 5
+      - name: Save simulator screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPhone-screenshots
+          path: ${{ runner.temp }}/Screenshots
+          if-no-files-found: ignore
+          retention-days: 14
