@@ -15,7 +15,7 @@ LingoLock includes 120 Italian words and English translations. The deck and revi
 3. Tap the widget area below the clock and choose **LingoLock**.
 4. Add the rectangular widget for a word and its meaning. To practice recall, tap the widget while editing and turn off **Show translation**. Close the picker and tap **Done**.
 
-The inline layout fits above the clock. The circular layout shows just the Italian word. Small and medium Home Screen widgets are also available.
+The inline layout above the clock and the circular layout show just the Italian word. The rectangular layout and both Home Screen sizes can also show the English meaning.
 
 ## How review works
 

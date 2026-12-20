@@ -93,7 +93,9 @@ struct WidgetGuide: View {
                                 .font(.system(size: 54, weight: .medium, design: .rounded))
                                 .padding(.top, 16)
                             WordWidgetFace(word: word, family: .accessoryRectangular, showTranslation: true)
-                                .frame(width: 154, height: 58)
+                                .dynamicTypeSize(.large)
+                                .fixedSize()
+                                .frame(minHeight: 54)
                             TuscanHills()
                                 .frame(height: 86)
                         }

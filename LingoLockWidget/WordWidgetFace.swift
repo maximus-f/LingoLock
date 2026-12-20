@@ -24,7 +24,10 @@ struct WordWidgetFace: View {
             .minimumScaleFactor(0.7)
             .frame(maxWidth: .infinity, alignment: .leading)
         case .accessoryInline:
-            Text(showTranslation ? "\(word.word) · \(word.definition)" : word.word)
+            // The date shares this single line with the widget.
+            Text(word.word)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
         case .accessoryCircular:
             Text(word.word)
                 .font(.caption.bold())
