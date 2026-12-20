@@ -17,7 +17,6 @@
 		BBD260802C8A7D5600CEA3BF /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB1900722C7D3B870071D754 /* WidgetKit.framework */; };
 		BBD260812C8A7D5600CEA3BF /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB1900742C7D3B870071D754 /* SwiftUI.framework */; };
 		BBD260842C8A7D5600CEA3BF /* LingoLockWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD260832C8A7D5600CEA3BF /* LingoLockWidgetBundle.swift */; };
-		BBD260862C8A7D5600CEA3BF /* LingoLockWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD260852C8A7D5600CEA3BF /* LingoLockWidgetLiveActivity.swift */; };
 		BBD260882C8A7D5600CEA3BF /* LingoLockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD260872C8A7D5600CEA3BF /* LingoLockWidget.swift */; };
 		BBD2608A2C8A7D5600CEA3BF /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBD260892C8A7D5600CEA3BF /* AppIntent.swift */; };
 		BBD2608C2C8A7D5700CEA3BF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = BBD2608B2C8A7D5700CEA3BF /* Assets.xcassets */; };
@@ -32,6 +31,14 @@
 		BBFC92022C90F159000567C7 /* WordManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBFC92012C90F159000567C7 /* WordManager.swift */; };
 		FB3000000000000000000001 /* words.json in Resources */ = {isa = PBXBuildFile; fileRef = BBFC91D62C90E7D6000567C7 /* words.json */; };
 		FB3000000000000000000002 /* WordFramework.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BBFC91E22C90EFCA000567C7 /* WordFramework.framework */; };
+		FB5000000000000000000001 /* StudyPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000001 /* StudyPlan.swift */; };
+		FB5000000000000000000002 /* StudyStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000002 /* StudyStore.swift */; };
+		FB5000000000000000000003 /* TimelineDates.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000003 /* TimelineDates.swift */; };
+		FB5000000000000000000004 /* WordCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000004 /* WordCard.swift */; };
+		FB5000000000000000000005 /* StudySheets.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000005 /* StudySheets.swift */; };
+		FB5000000000000000000006 /* StudyStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000006 /* StudyStoreTests.swift */; };
+		FB5000000000000000000007 /* WordWidgetFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000009 /* WordWidgetFace.swift */; };
+		FB5000000000000000000008 /* WordWidgetFace.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB4000000000000000000009 /* WordWidgetFace.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -126,7 +133,6 @@
 		BB1900742C7D3B870071D754 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		BBD2607F2C8A7D5600CEA3BF /* LingoLockWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = LingoLockWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		BBD260832C8A7D5600CEA3BF /* LingoLockWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingoLockWidgetBundle.swift; sourceTree = "<group>"; };
-		BBD260852C8A7D5600CEA3BF /* LingoLockWidgetLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingoLockWidgetLiveActivity.swift; sourceTree = "<group>"; };
 		BBD260872C8A7D5600CEA3BF /* LingoLockWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingoLockWidget.swift; sourceTree = "<group>"; };
 		BBD260892C8A7D5600CEA3BF /* AppIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntent.swift; sourceTree = "<group>"; };
 		BBD2608B2C8A7D5700CEA3BF /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -138,6 +144,15 @@
 		BBFC91EB2C90EFCA000567C7 /* WordFrameworkTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = WordFrameworkTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		BBFC91F22C90EFCA000567C7 /* WordFrameworkTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordFrameworkTests.swift; sourceTree = "<group>"; };
 		BBFC92012C90F159000567C7 /* WordManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordManager.swift; sourceTree = "<group>"; };
+		FB4000000000000000000001 /* StudyPlan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyPlan.swift; sourceTree = "<group>"; };
+		FB4000000000000000000002 /* StudyStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyStore.swift; sourceTree = "<group>"; };
+		FB4000000000000000000003 /* TimelineDates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimelineDates.swift; sourceTree = "<group>"; };
+		FB4000000000000000000004 /* WordCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordCard.swift; sourceTree = "<group>"; };
+		FB4000000000000000000005 /* StudySheets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudySheets.swift; sourceTree = "<group>"; };
+		FB4000000000000000000006 /* StudyStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudyStoreTests.swift; sourceTree = "<group>"; };
+		FB4000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		FB4000000000000000000008 /* LingoLock.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LingoLock.entitlements; sourceTree = "<group>"; };
+		FB4000000000000000000009 /* WordWidgetFace.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WordWidgetFace.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -196,6 +211,7 @@
 			children = (
 				BBFC91D82C90E8EA000567C7 /* Models */,
 				BBFC91D52C90E706000567C7 /* Resources */,
+				FB4000000000000000000008 /* LingoLock.entitlements */,
 				BB1900412C7D215E0071D754 /* LingoLock */,
 				BB1900522C7D215F0071D754 /* LingoLockTests */,
 				BB19005C2C7D215F0071D754 /* LingoLockUITests */,
@@ -224,7 +240,10 @@
 			isa = PBXGroup;
 			children = (
 				BB1900422C7D215E0071D754 /* LingoLockApp.swift */,
+				FB4000000000000000000004 /* WordCard.swift */,
+				FB4000000000000000000005 /* StudySheets.swift */,
 				BB1900442C7D215E0071D754 /* ContentView.swift */,
+				FB4000000000000000000007 /* Info.plist */,
 				BB1900462C7D215F0071D754 /* Assets.xcassets */,
 				BB1900482C7D215F0071D754 /* Preview Content */,
 			);
@@ -269,8 +288,8 @@
 			isa = PBXGroup;
 			children = (
 				BBD260832C8A7D5600CEA3BF /* LingoLockWidgetBundle.swift */,
-				BBD260852C8A7D5600CEA3BF /* LingoLockWidgetLiveActivity.swift */,
 				BBD260872C8A7D5600CEA3BF /* LingoLockWidget.swift */,
+				FB4000000000000000000009 /* WordWidgetFace.swift */,
 				BBD260892C8A7D5600CEA3BF /* AppIntent.swift */,
 				BBD2608B2C8A7D5700CEA3BF /* Assets.xcassets */,
 				BBD2608D2C8A7D5700CEA3BF /* Info.plist */,
@@ -296,6 +315,9 @@
 		BBFC91E32C90EFCA000567C7 /* WordFramework */ = {
 			isa = PBXGroup;
 			children = (
+				FB4000000000000000000001 /* StudyPlan.swift */,
+				FB4000000000000000000002 /* StudyStore.swift */,
+				FB4000000000000000000003 /* TimelineDates.swift */,
 				BBFC92012C90F159000567C7 /* WordManager.swift */,
 				BBFC91E42C90EFCA000567C7 /* WordFramework.h */,
 				BBFC91E52C90EFCA000567C7 /* WordFramework.docc */,
@@ -306,6 +328,7 @@
 		BBFC91F12C90EFCA000567C7 /* WordFrameworkTests */ = {
 			isa = PBXGroup;
 			children = (
+				FB4000000000000000000006 /* StudyStoreTests.swift */,
 				BBFC91F22C90EFCA000567C7 /* WordFrameworkTests.swift */,
 			);
 			path = WordFrameworkTests;
@@ -548,6 +571,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB5000000000000000000004 /* WordCard.swift in Sources */,
+				FB5000000000000000000005 /* StudySheets.swift in Sources */,
+				FB5000000000000000000007 /* WordWidgetFace.swift in Sources */,
 				BB1900452C7D215E0071D754 /* ContentView.swift in Sources */,
 				BB1900432C7D215E0071D754 /* LingoLockApp.swift in Sources */,
 			);
@@ -576,7 +602,7 @@
 			files = (
 				BBD260842C8A7D5600CEA3BF /* LingoLockWidgetBundle.swift in Sources */,
 				BBD2608A2C8A7D5600CEA3BF /* AppIntent.swift in Sources */,
-				BBD260862C8A7D5600CEA3BF /* LingoLockWidgetLiveActivity.swift in Sources */,
+				FB5000000000000000000008 /* WordWidgetFace.swift in Sources */,
 				BBD260882C8A7D5600CEA3BF /* LingoLockWidget.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -586,6 +612,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				BBFC91E62C90EFCA000567C7 /* WordFramework.docc in Sources */,
+				FB5000000000000000000001 /* StudyPlan.swift in Sources */,
+				FB5000000000000000000002 /* StudyStore.swift in Sources */,
+				FB5000000000000000000003 /* TimelineDates.swift in Sources */,
 				BBFC92022C90F159000567C7 /* WordManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -594,6 +623,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FB5000000000000000000006 /* StudyStoreTests.swift in Sources */,
 				BBFC91F32C90EFCA000567C7 /* WordFrameworkTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -763,6 +793,8 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = LingoLock.entitlements;
+				INFOPLIST_FILE = LingoLock/Info.plist;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -793,6 +825,8 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = LingoLock.entitlements;
+				INFOPLIST_FILE = LingoLock/Info.plist;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -899,6 +933,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8SSZGY48JS;
 				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = LingoLock.entitlements;
 				INFOPLIST_FILE = LingoLockWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LingoLockWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
@@ -926,6 +961,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 8SSZGY48JS;
 				GENERATE_INFOPLIST_FILE = YES;
+				CODE_SIGN_ENTITLEMENTS = LingoLock.entitlements;
 				INFOPLIST_FILE = LingoLockWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = LingoLockWidget;
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";

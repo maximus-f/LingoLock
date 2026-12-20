@@ -1,4 +1,7 @@
+import SwiftUI
+import WidgetKit
 import XCTest
+@testable import LingoLock
 import WordFramework
 
 final class LingoLockTests: XCTestCase {
@@ -11,8 +14,56 @@ final class LingoLockTests: XCTestCase {
         let widgetWords = try JSONDecoder().decode([Word].self, from: Data(contentsOf: url))
         let appWords = WordManager.shared.words
 
-        XCTAssertFalse(appWords.isEmpty)
-        XCTAssertEqual(widgetWords.map(\.word), appWords.map(\.word))
-        XCTAssertEqual(widgetWords.map(\.definition), appWords.map(\.definition))
+        XCTAssertGreaterThanOrEqual(appWords.count, 120)
+        XCTAssertEqual(widgetWords, appWords)
+    }
+
+    func testWordLinksRoundTripThroughTheInstalledDeck() throws {
+        let manager = WordManager.shared
+        let types = try XCTUnwrap(Bundle.main.infoDictionary?["CFBundleURLTypes"] as? [[String: Any]])
+        let schemes = types.compactMap { $0["CFBundleURLSchemes"] as? [String] }.flatMap { $0 }
+        XCTAssertTrue(schemes.contains("lingolock"))
+        for word in manager.words {
+            let url = try XCTUnwrap(word.url)
+            XCTAssertEqual(manager.word(for: url), word)
+        }
+        for link in ["https://word?id=oggi", "lingolock://word?id=unknown", "lingolock://word?id=oggi&id=pronto"] {
+            let url = try XCTUnwrap(URL(string: link))
+            XCTAssertNil(manager.word(for: url))
+        }
+    }
+
+    @MainActor
+    func testWidgetLayoutSamples() throws {
+        let words = WordManager.shared.words
+        let longest = try XCTUnwrap(words.max { $0.word.count < $1.word.count })
+        let layouts: [(WidgetFamily, CGFloat, CGFloat)] = [
+            (.accessoryRectangular, 150, 58), (.accessoryInline, 190, 24), (.accessoryCircular, 58, 58),
+            (.systemSmall, 130, 130), (.systemMedium, 302, 130)
+        ]
+        // Sample the real SwiftUI content at representative sizes. iOS adds its
+        // own font and tint treatments when hosting it on a Lock Screen.
+        for (family, width, height) in layouts {
+            let face = WordWidgetFace(word: longest, family: family, showTranslation: true)
+                .frame(width: width, height: height)
+                .padding(8)
+                .foregroundStyle(.white)
+                .background(Color.pine)
+            let renderer = ImageRenderer(content: face)
+            renderer.scale = 3
+            let image = try XCTUnwrap(renderer.uiImage)
+            let attachment = XCTAttachment(image: image)
+            attachment.name = "Widget – \(family)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
+    func testAppGroupIsAvailableForSharingTheStudyPlan() {
+        XCTAssertNotNil(FileManager.default.containerURL(
+            forSecurityApplicationGroupIdentifier: "group.me.perotin.LingoLock"
+        ))
+        let current = StudyStore.shared.load()
+        XCTAssertEqual(current, StudyStore.shared.load())
     }
 }

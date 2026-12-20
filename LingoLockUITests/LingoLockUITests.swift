@@ -1,41 +1,47 @@
-//
-//  LingoLockUITests.swift
-//  LingoLockUITests
-//
-//  Created by Max Fuligni on 8/26/24.
-//
-
 import XCTest
 
 final class LingoLockUITests: XCTestCase {
-
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-
-        // In UI tests it is usually best to stop immediately when a failure occurs.
+    @MainActor
+    func testReviewAndReveal() {
         continueAfterFailure = false
-
-        // In UI tests it’s important to set the initial state - such as interface orientation - required for your tests before they run. The setUp method is a good place to do this.
-    }
-
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
-
-    func testExample() throws {
-        // UI tests must launch the application that they test.
         let app = XCUIApplication()
         app.launch()
-
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
+        let title = app.staticTexts["wordTitle"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        let first = title.label
+        XCTAssertTrue(app.buttons["pronounce"].exists)
+        app.buttons["again"].tap()
+        XCTAssertTrue(app.buttons["showAnswer"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["reviewStatus"].label.contains(first))
+        XCTAssertNotEqual(first, title.label)
+        XCTAssertFalse(app.staticTexts["definition"].exists)
+        XCTAssertFalse(app.staticTexts["translation"].exists)
+        app.buttons["showAnswer"].tap()
+        XCTAssertTrue(app.staticTexts["definition"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["translation"].exists)
+        app.buttons["gotIt"].tap()
+        XCTAssertTrue(app.buttons["showAnswer"].waitForExistence(timeout: 5))
+        app.buttons["backToWidget"].tap()
+        XCTAssertTrue(app.buttons["openWidgetGuide"].waitForExistence(timeout: 5))
     }
 
-    func testLaunchPerformance() throws {
-        if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 7.0, *) {
-            // This measures how long it takes to launch your application.
-            measure(metrics: [XCTApplicationLaunchMetric()]) {
-                XCUIApplication().launch()
-            }
-        }
+    @MainActor
+    func testSearchForEnglishMeaning() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        let vocabulary = app.buttons["openVocabulary"]
+        XCTAssertTrue(vocabulary.waitForExistence(timeout: 10))
+        vocabulary.tap()
+        let search = app.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("challenge")
+        let result = app.buttons["word-la sfida"]
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        result.tap()
+        XCTAssertTrue(app.buttons["backToWidget"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.staticTexts["wordTitle"].label, "la sfida")
+        XCTAssertEqual(app.staticTexts["definition"].label, "challenge")
     }
 }

@@ -1,18 +1,10 @@
-//
-//  AppIntent.swift
-//  LingoLockWidget
-//
-//  Created by Max Fuligni on 9/5/24.
-//
-
-import WidgetKit
 import AppIntents
+import WidgetKit
 
 struct ConfigurationAppIntent: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource = "Configuration"
-    static var description = IntentDescription("This is an example widget.")
+    static var title: LocalizedStringResource = "Italian word"
+    static var description = IntentDescription("Show the English meaning on rectangular Lock Screen and Home Screen widgets.")
 
-    // An example configurable parameter.
-    @Parameter(title: "Favorite Emoji", default: "😃")
-    var favoriteEmoji: String
+    @Parameter(title: "Show translation", default: true)
+    var showTranslation: Bool
 }

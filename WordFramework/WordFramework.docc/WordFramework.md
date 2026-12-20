@@ -1,13 +1,17 @@
 # ``WordFramework``
 
-<!--@START_MENU_TOKEN@-->Summary<!--@END_MENU_TOKEN@-->
+Offline Italian vocabulary and review schedules for LingoLock.
 
 ## Overview
 
-<!--@START_MENU_TOKEN@-->Text<!--@END_MENU_TOKEN@-->
+The app and widget each package the same vocabulary. Both read the study plan from
+their shared App Group. Generating a future timeline does not record any learning.
 
 ## Topics
 
-### <!--@START_MENU_TOKEN@-->Group<!--@END_MENU_TOKEN@-->
+### Study
 
-- <!--@START_MENU_TOKEN@-->``Symbol``<!--@END_MENU_TOKEN@-->
+- ``Word``
+- ``WordManager``
+- ``StudyPlan``
+- ``StudyStore``
