@@ -34,6 +34,38 @@ final class LingoLockTests: XCTestCase {
     }
 
     @MainActor
+    func testLockScreenSentencesFitTheCompactRectangle() throws {
+        let words = WordManager.shared.words
+        XCTAssertFalse(words.isEmpty)
+        for word in words {
+            // Measure the untruncated height with the same content as ViewThatFits.
+            let lesson = LockScreenLesson(word: word, showTranslation: true, compact: true)
+                .frame(width: 150)
+                .dynamicTypeSize(.large)
+            let image = try XCTUnwrap(ImageRenderer(content: lesson).uiImage)
+            XCTAssertLessThanOrEqual(image.size.height, 58, word.example)
+        }
+    }
+
+    @MainActor
+    func testLockScreenSamplesWithAndWithoutTheMeaning() throws {
+        let word = try XCTUnwrap(WordManager.shared.words.first)
+        for translated in [true, false] {
+            let face = WordWidgetFace(word: word, family: .accessoryRectangular, showTranslation: translated)
+                .frame(width: 160, height: 64)
+                .padding(8)
+                .foregroundStyle(.white)
+                .background(Color(white: 0.12))
+            let renderer = ImageRenderer(content: face)
+            renderer.scale = 3
+            let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+            attachment.name = translated ? "Daily word and example" : "Italian only"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
+    @MainActor
     func testWidgetLayoutSamples() throws {
         let words = WordManager.shared.words
         let longest = try XCTUnwrap(words.max { $0.word.count < $1.word.count })
