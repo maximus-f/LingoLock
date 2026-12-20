@@ -9,11 +9,16 @@ xcodebuild -version
 xcodebuild build "${project[@]}" -configuration Release \
     -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO -quiet
 
+status=0
 xcodebuild test "${project[@]}" \
     -destination 'platform=iOS Simulator,name=iPhone 17,OS=latest' \
     -parallel-testing-enabled NO \
-    -resultBundlePath "$results/Tests.xcresult" -quiet
+    -resultBundlePath "$results/Tests.xcresult" -quiet || status=$?
 
-# Keep the two explicitly attached screens available for visual review.
-xcrun xcresulttool export attachments --path "$results/Tests.xcresult" \
-    --output-path "$results/Screenshots"
+# Include the test counts and failure details in the job log.
+if [[ -d "$results/Tests.xcresult" ]]; then
+    xcrun xcresulttool get test-results summary --path "$results/Tests.xcresult"
+    xcrun xcresulttool export attachments --path "$results/Tests.xcresult" \
+        --output-path "$results/Screenshots"
+fi
+exit "$status"
