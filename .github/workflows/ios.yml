@@ -20,21 +20,21 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Build app and widget, then run tests
         run: bash Scripts/ci-ios.sh
       - name: Save test diagnostics
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: Test-results
           path: ${{ runner.temp }}/Tests.xcresult
           retention-days: 5
       - name: Save simulator screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: iPhone-screenshots
           path: ${{ runner.temp }}/Screenshots
