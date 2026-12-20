@@ -1,17 +1,722 @@
 [
-  { "word": "affrontare (v.)", "definition": "to face, to deal with" },
-  { "word": "sfida (n.)", "definition": "challenge" },
-  { "word": "raggiungere (v.)", "definition": "to reach, to achieve" },
-  { "word": "percezione (n.)", "definition": "perception" },
-  { "word": "svolgere (v.)", "definition": "to carry out, to perform" },
-  { "word": "coerenza (n.)", "definition": "consistency" },
-  { "word": "affermare (v.)", "definition": "to affirm, to declare" },
-  { "word": "smentire (v.)", "definition": "to deny, to refute" },
-  { "word": "esaurire (v.)", "definition": "to exhaust, to deplete" },
-  { "word": "equilibrio (n.)", "definition": "balance" },
-  { "word": "impegno (n.)", "definition": "commitment, dedication" },
-  { "word": "trascurare (v.)", "definition": "to neglect" },
-  { "word": "dettaglio (n.)", "definition": "detail" },
-  { "word": "risultato (n.)", "definition": "result" },
-  { "word": "richiedere (v.)", "definition": "to require, to demand" }
+  {
+    "word": "la sfida",
+    "definition": "challenge",
+    "example": "La mia sfida è parlare solo in italiano.",
+    "translation": "My challenge is to speak only Italian."
+  },
+  {
+    "word": "svegliarsi",
+    "definition": "to wake up",
+    "example": "Mi sveglio prima della sveglia.",
+    "translation": "I wake up before the alarm."
+  },
+  {
+    "word": "il pane",
+    "definition": "bread",
+    "example": "Il pane è ancora caldo.",
+    "translation": "The bread is still warm."
+  },
+  {
+    "word": "pronto",
+    "definition": "ready",
+    "example": "La colazione è pronta!",
+    "translation": "Breakfast is ready!"
+  },
+  {
+    "word": "oggi",
+    "definition": "today",
+    "example": "Oggi lavoro da casa.",
+    "translation": "I’m working from home today."
+  },
+  {
+    "word": "bere",
+    "definition": "to drink",
+    "example": "Bevi il caffè senza zucchero?",
+    "translation": "Do you drink coffee without sugar?"
+  },
+  {
+    "word": "la chiave",
+    "definition": "key",
+    "example": "La chiave è sotto il vaso.",
+    "translation": "The key is under the flowerpot."
+  },
+  {
+    "word": "uscire",
+    "definition": "to go out",
+    "example": "Usciamo dopo colazione?",
+    "translation": "Shall we go out after breakfast?"
+  },
+  {
+    "word": "la strada",
+    "definition": "street",
+    "example": "Abito in una strada tranquilla.",
+    "translation": "I live on a quiet street."
+  },
+  {
+    "word": "vicino",
+    "definition": "nearby",
+    "example": "C’è una farmacia qui vicino?",
+    "translation": "Is there a pharmacy nearby?"
+  },
+  {
+    "word": "chiedere",
+    "definition": "to ask",
+    "example": "Provo a chiedere indicazioni.",
+    "translation": "I’ll try asking for directions."
+  },
+  {
+    "word": "la piazza",
+    "definition": "square",
+    "example": "Ci vediamo in piazza alle sei.",
+    "translation": "See you in the square at six."
+  },
+  {
+    "word": "raggiungere",
+    "definition": "to reach",
+    "example": "Come posso raggiungere il centro?",
+    "translation": "How can I get to the city center?"
+  },
+  {
+    "word": "stretto",
+    "definition": "narrow",
+    "example": "Il ponte è troppo stretto per l’auto.",
+    "translation": "The bridge is too narrow for the car."
+  },
+  {
+    "word": "girare",
+    "definition": "to turn",
+    "example": "Gira a destra dopo la chiesa.",
+    "translation": "Turn right after the church."
+  },
+  {
+    "word": "la fermata",
+    "definition": "stop",
+    "example": "Scendiamo alla prossima fermata.",
+    "translation": "We’re getting off at the next stop."
+  },
+  {
+    "word": "scegliere",
+    "definition": "to choose",
+    "example": "Scegli tu il dolce!",
+    "translation": "You choose dessert!"
+  },
+  {
+    "word": "il gusto",
+    "definition": "flavor",
+    "example": "Che gusto di gelato preferisci?",
+    "translation": "What’s your favorite ice cream flavor?"
+  },
+  {
+    "word": "dolce",
+    "definition": "sweet",
+    "example": "Il tè è troppo dolce per me.",
+    "translation": "The tea is too sweet for me."
+  },
+  {
+    "word": "assaggiare",
+    "definition": "to taste",
+    "example": "Posso assaggiare la tua zuppa?",
+    "translation": "Can I taste your soup?"
+  },
+  {
+    "word": "il conto",
+    "definition": "bill",
+    "example": "Ci porta il conto, per favore?",
+    "translation": "Could we have the bill, please?"
+  },
+  {
+    "word": "insieme",
+    "definition": "together",
+    "example": "Andiamo al mercato insieme?",
+    "translation": "Shall we go to the market together?"
+  },
+  {
+    "word": "costare",
+    "definition": "to cost",
+    "example": "Quanto costa una fetta di torta?",
+    "translation": "How much does a slice of cake cost?"
+  },
+  {
+    "word": "il dettaglio",
+    "definition": "detail",
+    "example": "Mi è sfuggito un dettaglio.",
+    "translation": "I missed a detail."
+  },
+  {
+    "word": "domani",
+    "definition": "tomorrow",
+    "example": "Domani andiamo al mare.",
+    "translation": "We’re going to the seaside tomorrow."
+  },
+  {
+    "word": "invitare",
+    "definition": "to invite",
+    "example": "Chi inviti a cena?",
+    "translation": "Who are you inviting to dinner?"
+  },
+  {
+    "word": "l’amico",
+    "definition": "friend",
+    "example": "Un amico mi ha prestato la bici.",
+    "translation": "A friend lent me his bike."
+  },
+  {
+    "word": "libero",
+    "definition": "free",
+    "example": "Sei libera sabato sera?",
+    "translation": "Are you free on Saturday evening?"
+  },
+  {
+    "word": "l’impegno",
+    "definition": "commitment",
+    "example": "Ho già un impegno per stasera.",
+    "translation": "I already have plans for tonight."
+  },
+  {
+    "word": "rimandare",
+    "definition": "to postpone",
+    "example": "Rimandiamo la cena a venerdì?",
+    "translation": "Shall we put dinner off until Friday?"
+  },
+  {
+    "word": "forse",
+    "definition": "maybe",
+    "example": "Forse viene anche Luca.",
+    "translation": "Maybe Luca is coming too."
+  },
+  {
+    "word": "prenotare",
+    "definition": "to book",
+    "example": "Vorrei prenotare un tavolo per tre.",
+    "translation": "I’d like to book a table for three."
+  },
+  {
+    "word": "la domanda",
+    "definition": "question",
+    "example": "Posso farti una domanda?",
+    "translation": "Can I ask you a question?"
+  },
+  {
+    "word": "capire",
+    "definition": "to understand",
+    "example": "Non ho capito l’ultima parola.",
+    "translation": "I didn’t understand the last word."
+  },
+  {
+    "word": "difficile",
+    "definition": "difficult",
+    "example": "È difficile pronunciare il mio nome?",
+    "translation": "Is my name hard to pronounce?"
+  },
+  {
+    "word": "ripetere",
+    "definition": "to repeat",
+    "example": "Puoi ripetere il tuo nome?",
+    "translation": "Can you repeat your name?"
+  },
+  {
+    "word": "l’errore",
+    "definition": "mistake",
+    "example": "Ho fatto lo stesso errore due volte.",
+    "translation": "I made the same mistake twice."
+  },
+  {
+    "word": "meglio",
+    "definition": "better",
+    "example": "La sera studio meglio.",
+    "translation": "I study better in the evening."
+  },
+  {
+    "word": "imparare",
+    "definition": "to learn",
+    "example": "Imparo una parola al giorno.",
+    "translation": "I learn one word a day."
+  },
+  {
+    "word": "il risultato",
+    "definition": "result",
+    "example": "I risultati escono domani.",
+    "translation": "The results come out tomorrow."
+  },
+  {
+    "word": "partire",
+    "definition": "to leave",
+    "example": "A che ora parte il treno?",
+    "translation": "What time does the train leave?"
+  },
+  {
+    "word": "il biglietto",
+    "definition": "ticket",
+    "example": "Ho il biglietto sul telefono.",
+    "translation": "I have the ticket on my phone."
+  },
+  {
+    "word": "il ritardo",
+    "definition": "delay",
+    "example": "Il treno ha un’ora di ritardo.",
+    "translation": "The train is an hour late."
+  },
+  {
+    "word": "richiedere",
+    "definition": "to require",
+    "example": "Il viaggio richiede due cambi.",
+    "translation": "The trip requires two transfers."
+  },
+  {
+    "word": "la valigia",
+    "definition": "suitcase",
+    "example": "La valigia non si chiude!",
+    "translation": "The suitcase won’t close!"
+  },
+  {
+    "word": "leggero",
+    "definition": "light",
+    "example": "Il mio zaino è leggero.",
+    "translation": "My backpack is light."
+  },
+  {
+    "word": "aspettare",
+    "definition": "to wait for",
+    "example": "Ti aspetto al binario tre.",
+    "translation": "I’ll wait for you at platform three."
+  },
+  {
+    "word": "finalmente",
+    "definition": "finally",
+    "example": "Finalmente siamo a Roma!",
+    "translation": "We’re finally in Rome!"
+  },
+  {
+    "word": "la casa",
+    "definition": "house",
+    "example": "La casa ha un tetto rosso.",
+    "translation": "The house has a red roof."
+  },
+  {
+    "word": "aprire",
+    "definition": "to open",
+    "example": "Apri la finestra, per favore.",
+    "translation": "Open the window, please."
+  },
+  {
+    "word": "rotto",
+    "definition": "broken",
+    "example": "Il rubinetto è rotto di nuovo.",
+    "translation": "The faucet is broken again."
+  },
+  {
+    "word": "l’acqua",
+    "definition": "water",
+    "example": "C’è acqua sul pavimento.",
+    "translation": "There’s water on the floor."
+  },
+  {
+    "word": "subito",
+    "definition": "right away",
+    "example": "Arrivo subito!",
+    "translation": "I’ll be right there!"
+  },
+  {
+    "word": "aggiustare",
+    "definition": "to fix",
+    "example": "Sai aggiustare la lavatrice?",
+    "translation": "Do you know how to fix the washer?"
+  },
+  {
+    "word": "il problema",
+    "definition": "problem",
+    "example": "Abbiamo un piccolo problema.",
+    "translation": "We have a small problem."
+  },
+  {
+    "word": "affrontare",
+    "definition": "to face",
+    "example": "Affrontiamo un problema alla volta.",
+    "translation": "Let’s tackle one problem at a time."
+  },
+  {
+    "word": "il sentiero",
+    "definition": "path",
+    "example": "Questo sentiero porta al lago.",
+    "translation": "This path leads to the lake."
+  },
+  {
+    "word": "camminare",
+    "definition": "to walk",
+    "example": "Camminiamo lungo il fiume.",
+    "translation": "We’re walking along the river."
+  },
+  {
+    "word": "piano",
+    "definition": "slowly",
+    "example": "Vai piano, ci sono dei sassi.",
+    "translation": "Go slowly, there are rocks."
+  },
+  {
+    "word": "l’equilibrio",
+    "definition": "balance",
+    "example": "Ho perso l’equilibrio sul ghiaccio.",
+    "translation": "I lost my balance on the ice."
+  },
+  {
+    "word": "alto",
+    "definition": "tall",
+    "example": "Quanto è alto quell’albero?",
+    "translation": "How tall is that tree?"
+  },
+  {
+    "word": "fermarsi",
+    "definition": "to stop",
+    "example": "Fermiamoci qui per una foto.",
+    "translation": "Let’s stop here for a photo."
+  },
+  {
+    "word": "l’ombra",
+    "definition": "shade",
+    "example": "C’è posto all’ombra?",
+    "translation": "Is there room in the shade?"
+  },
+  {
+    "word": "stanco",
+    "definition": "tired",
+    "example": "Sono stanca ma felice.",
+    "translation": "I’m tired but happy."
+  },
+  {
+    "word": "chiamare",
+    "definition": "to call",
+    "example": "Ti chiamo tra cinque minuti.",
+    "translation": "I’ll call you in five minutes."
+  },
+  {
+    "word": "la voce",
+    "definition": "voice",
+    "example": "Riconosco la tua voce.",
+    "translation": "I recognize your voice."
+  },
+  {
+    "word": "forte",
+    "definition": "loud",
+    "example": "La musica è troppo forte.",
+    "translation": "The music is too loud."
+  },
+  {
+    "word": "inviare",
+    "definition": "to send",
+    "example": "Ti invio la foto via email.",
+    "translation": "I’ll send you the photo by email."
+  },
+  {
+    "word": "il messaggio",
+    "definition": "message",
+    "example": "Ho letto il tuo messaggio solo ora.",
+    "translation": "I just read your message."
+  },
+  {
+    "word": "quasi",
+    "definition": "almost",
+    "example": "La batteria è quasi scarica.",
+    "translation": "The battery is almost dead."
+  },
+  {
+    "word": "esaurire",
+    "definition": "to use up",
+    "example": "Ho esaurito i dati mobili.",
+    "translation": "I’ve used up my mobile data."
+  },
+  {
+    "word": "la rete",
+    "definition": "network",
+    "example": "Qui la rete non funziona.",
+    "translation": "The network doesn’t work here."
+  },
+  {
+    "word": "spesso",
+    "definition": "often",
+    "example": "Vedi spesso i tuoi cugini?",
+    "translation": "Do you see your cousins often?"
+  },
+  {
+    "word": "la sorella",
+    "definition": "sister",
+    "example": "Mia sorella vive a Napoli.",
+    "translation": "My sister lives in Naples."
+  },
+  {
+    "word": "mancare",
+    "definition": "to miss",
+    "example": "Mi manca il profumo di casa.",
+    "translation": "I miss the smell of home."
+  },
+  {
+    "word": "lontano",
+    "definition": "far away",
+    "example": "I nonni abitano lontano.",
+    "translation": "My grandparents live far away."
+  },
+  {
+    "word": "trascurare",
+    "definition": "to neglect",
+    "example": "Non voglio trascurare gli amici.",
+    "translation": "I don’t want to neglect my friends."
+  },
+  {
+    "word": "l’abbraccio",
+    "definition": "hug",
+    "example": "Ti mando un abbraccio.",
+    "translation": "I’m sending you a hug."
+  },
+  {
+    "word": "tornare",
+    "definition": "to return",
+    "example": "Quando torni a casa?",
+    "translation": "When are you coming home?"
+  },
+  {
+    "word": "la festa",
+    "definition": "party",
+    "example": "Facciamo una festa in giardino.",
+    "translation": "Let’s have a party in the garden."
+  },
+  {
+    "word": "il tempo",
+    "definition": "weather",
+    "example": "Che tempo fa a Milano?",
+    "translation": "What’s the weather like in Milan?"
+  },
+  {
+    "word": "piovere",
+    "definition": "to rain",
+    "example": "Piove da stamattina.",
+    "translation": "It’s been raining since this morning."
+  },
+  {
+    "word": "bagnato",
+    "definition": "wet",
+    "example": "Ho i piedi bagnati.",
+    "translation": "My feet are wet."
+  },
+  {
+    "word": "l’ombrello",
+    "definition": "umbrella",
+    "example": "Ho lasciato l’ombrello sul treno.",
+    "translation": "I left my umbrella on the train."
+  },
+  {
+    "word": "ancora",
+    "definition": "still",
+    "example": "Fuori è ancora buio.",
+    "translation": "It’s still dark outside."
+  },
+  {
+    "word": "la percezione",
+    "definition": "perception",
+    "example": "Ho perso la percezione del tempo.",
+    "translation": "I lost track of time."
+  },
+  {
+    "word": "splendere",
+    "definition": "to shine",
+    "example": "Il sole splende di nuovo.",
+    "translation": "The sun is shining again."
+  },
+  {
+    "word": "limpido",
+    "definition": "clear",
+    "example": "Dopo la pioggia il cielo è limpido.",
+    "translation": "After the rain, the sky is clear."
+  },
+  {
+    "word": "iniziare",
+    "definition": "to start",
+    "example": "La riunione inizia alle nove.",
+    "translation": "The meeting starts at nine."
+  },
+  {
+    "word": "il lavoro",
+    "definition": "work",
+    "example": "Come va il lavoro?",
+    "translation": "How’s work going?"
+  },
+  {
+    "word": "occupato",
+    "definition": "busy",
+    "example": "Sei molto occupato oggi?",
+    "translation": "Are you very busy today?"
+  },
+  {
+    "word": "svolgere",
+    "definition": "to carry out",
+    "example": "Chi svolge questo compito?",
+    "translation": "Who carries out this task?"
+  },
+  {
+    "word": "la pausa",
+    "definition": "break",
+    "example": "Facciamo una pausa per un caffè?",
+    "translation": "Shall we take a coffee break?"
+  },
+  {
+    "word": "presto",
+    "definition": "early",
+    "example": "Oggi finisco presto.",
+    "translation": "I’m finishing early today."
+  },
+  {
+    "word": "aiutare",
+    "definition": "to help",
+    "example": "Mi aiuti con queste scatole?",
+    "translation": "Can you help me with these boxes?"
+  },
+  {
+    "word": "il negozio",
+    "definition": "shop",
+    "example": "Il negozio chiude alle otto.",
+    "translation": "The shop closes at eight."
+  },
+  {
+    "word": "sempre",
+    "definition": "always",
+    "example": "Porto sempre un libro con me.",
+    "translation": "I always carry a book with me."
+  },
+  {
+    "word": "l’abitudine",
+    "definition": "habit",
+    "example": "È una vecchia abitudine.",
+    "translation": "It’s an old habit."
+  },
+  {
+    "word": "cambiare",
+    "definition": "to change",
+    "example": "Vorrei cambiare le mie abitudini.",
+    "translation": "I’d like to change my habits."
+  },
+  {
+    "word": "la coerenza",
+    "definition": "consistency",
+    "example": "Apprezzo la coerenza tra parole e fatti.",
+    "translation": "I value consistency between words and deeds."
+  },
+  {
+    "word": "semplice",
+    "definition": "simple",
+    "example": "Cominciamo con una ricetta semplice.",
+    "translation": "Let’s start with a simple recipe."
+  },
+  {
+    "word": "ricordare",
+    "definition": "to remember",
+    "example": "Ricordi la nostra prima lezione?",
+    "translation": "Do you remember our first lesson?"
+  },
+  {
+    "word": "il passo",
+    "definition": "step",
+    "example": "Il primo passo è il più difficile.",
+    "translation": "The first step is the hardest."
+  },
+  {
+    "word": "provare",
+    "definition": "to try",
+    "example": "Voglio provare ancora una volta.",
+    "translation": "I want to try one more time."
+  },
+  {
+    "word": "la notizia",
+    "definition": "news",
+    "example": "Ho una bella notizia per te.",
+    "translation": "I have good news for you."
+  },
+  {
+    "word": "leggere",
+    "definition": "to read",
+    "example": "Leggo il giornale sul treno.",
+    "translation": "I read the paper on the train."
+  },
+  {
+    "word": "vero",
+    "definition": "true",
+    "example": "È vero quello che dicono?",
+    "translation": "Is what they say true?"
+  },
+  {
+    "word": "affermare",
+    "definition": "to state",
+    "example": "Il sindaco afferma che il ponte è sicuro.",
+    "translation": "The mayor says the bridge is safe."
+  },
+  {
+    "word": "il dubbio",
+    "definition": "doubt",
+    "example": "Ho ancora qualche dubbio.",
+    "translation": "I still have some doubts."
+  },
+  {
+    "word": "davvero",
+    "definition": "really",
+    "example": "Parti davvero domani?",
+    "translation": "Are you really leaving tomorrow?"
+  },
+  {
+    "word": "credere",
+    "definition": "to believe",
+    "example": "Non posso crederci!",
+    "translation": "I can’t believe it!"
+  },
+  {
+    "word": "la verità",
+    "definition": "truth",
+    "example": "Dimmi la verità.",
+    "translation": "Tell me the truth."
+  },
+  {
+    "word": "ascoltare",
+    "definition": "to listen to",
+    "example": "Ascolto la radio mentre cucino.",
+    "translation": "I listen to the radio while I cook."
+  },
+  {
+    "word": "la storia",
+    "definition": "story",
+    "example": "Raccontami una storia.",
+    "translation": "Tell me a story."
+  },
+  {
+    "word": "strano",
+    "definition": "strange",
+    "example": "Ho sentito un rumore strano.",
+    "translation": "I heard a strange noise."
+  },
+  {
+    "word": "smentire",
+    "definition": "to deny",
+    "example": "La cantante ha smentito le voci.",
+    "translation": "The singer denied the rumors."
+  },
+  {
+    "word": "la risposta",
+    "definition": "answer",
+    "example": "Aspetto ancora una risposta.",
+    "translation": "I’m still waiting for an answer."
+  },
+  {
+    "word": "mai",
+    "definition": "ever",
+    "example": "Sei mai stato in Sicilia?",
+    "translation": "Have you ever been to Sicily?"
+  },
+  {
+    "word": "scoprire",
+    "definition": "to discover",
+    "example": "Ho scoperto un posto bellissimo.",
+    "translation": "I discovered a beautiful place."
+  },
+  {
+    "word": "il viaggio",
+    "definition": "journey",
+    "example": "Il viaggio è appena iniziato.",
+    "translation": "The journey has just begun."
+  }
 ]

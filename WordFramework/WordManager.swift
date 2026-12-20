@@ -1,45 +1,63 @@
-//
-//  WordManager.swift
-//  LingoLock
-//
-//
-
 import Foundation
 
-public struct Word: Codable {
-   public let word: String
+public struct Word: Codable, Identifiable, Hashable, Sendable {
+    public let word: String
     public let definition: String
-    
-       public init(word: String, definition: String) {
-           self.word = word
-           self.definition = definition
-       }
+    public let example: String
+    public let translation: String
+
+    // Headwords are unique and stay stable when translations or examples change.
+    public var id: String { word }
+
+    public init(word: String, definition: String, example: String, translation: String) {
+        self.word = word
+        self.definition = definition
+        self.example = example
+        self.translation = translation
+    }
+
+    public var url: URL? {
+        var components = URLComponents()
+        components.scheme = "lingolock"
+        components.host = "word"
+        components.queryItems = [URLQueryItem(name: "id", value: id)]
+        return components.url
+    }
 }
 
-public class WordManager {
-    public static let shared = WordManager()
+public struct WordManager: Sendable {
+    public static let shared = WordManager(bundle: .main)
+    public let words: [Word]
 
-    public private(set) var words: [Word] = []
-
-    private init() {
-        loadWords()
-    }
-    
-
-
-    private func loadWords() {
-        
-        guard let url = Bundle.main.url(forResource: "words", withExtension: "json") else {
-            print("words.json file not found")
+    init(bundle: Bundle) {
+        guard let url = bundle.url(forResource: "words", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let deck = try? Self.decode(data) else {
+            words = []
             return
         }
+        words = deck
+    }
 
-        do {
-            let data = try Data(contentsOf: url)
-            let decoder = JSONDecoder()
-            words = try decoder.decode([Word].self, from: data)
-        } catch {
-            print("Error loading or decoding words.json: \(error)")
+    static func decode(_ data: Data) throws -> [Word] {
+        let words = try JSONDecoder().decode([Word].self, from: data)
+        guard !words.isEmpty, Set(words.map(\.id)).count == words.count,
+              words.allSatisfy({ word in
+                  [word.word, word.definition, word.example, word.translation].allSatisfy {
+                      !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                  }
+              }) else {
+            throw CocoaError(.fileReadCorruptFile)
         }
+        return words
+    }
+
+    public func word(for url: URL) -> Word? {
+        guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              parts.scheme == "lingolock", parts.host == "word",
+              parts.path.isEmpty, parts.queryItems?.count == 1,
+              let item = parts.queryItems?.first, item.name == "id",
+              let id = item.value else { return nil }
+        return words.first { $0.id == id }
     }
 }
