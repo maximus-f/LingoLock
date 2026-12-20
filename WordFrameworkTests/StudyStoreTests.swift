@@ -15,6 +15,9 @@ struct StudyStoreTests {
         #expect(app.load() == initial)
         let plan = try #require(app.rate(word, remembered: false, at: .now))
         #expect(widget.load() == plan)
+        let updated = try #require(app.setFrequency(.everyTwoHours, at: .now, in: [word]))
+        #expect(widget.load() == updated)
+        #expect(widget.load().frequency == .everyTwoHours)
         #expect(StudyStore(directory: folder).load().nextReview(for: word) != nil)
     }
 
@@ -48,6 +51,7 @@ struct StudyStoreTests {
         try corrupt.write(to: file)
         _ = store.load()
         #expect(store.rate(word, remembered: true, at: .now) == nil)
+        #expect(store.setFrequency(.daily, at: .now, in: [word]) == nil)
         #expect(try Data(contentsOf: file) == corrupt)
         #expect(StudyStore(directory: nil).rate(word, remembered: true, at: .now) == nil)
     }
@@ -58,7 +62,8 @@ struct StudyStoreTests {
         for (month, day) in [(3, 9), (11, 2)] {
             let start = try #require(calendar.date(from: DateComponents(
                 year: 2025, month: month, day: day, hour: 0, minute: 42)))
-            let dates = StudyPlan.timelineDates(from: start, calendar: calendar)
+            let plan = StudyPlan(start: start, frequency: .hourlyReview)
+            let dates = plan.timelineDates(from: start, calendar: calendar)
             #expect(dates.count == 49)
             #expect(dates.first == start)
             #expect(dates[1].timeIntervalSince(start) == 18 * 60)

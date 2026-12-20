@@ -87,6 +87,9 @@ struct WidgetGuide: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
+                    heading("Home Screen")
+                    Text("Touch and hold an empty area, then tap Edit and Add Widget (or +). Search for LingoLock, choose a size, and tap Add Widget.")
+                    heading("Lock Screen")
                     if let word {
                         VStack(spacing: 0) {
                             Text("9:41")
@@ -109,24 +112,28 @@ struct WidgetGuide: View {
                     step(3, "Tap the widget area below the clock and choose LingoLock.")
                     step(4, "Pick the rectangular widget for both languages. To quiz yourself, tap it and turn off Show translation. Close the picker and tap Done.")
                     Divider()
-                    Text("How words rotate")
-                        .font(.system(.title2, design: .serif, weight: .semibold))
-                        .accessibilityAddTraits(.isHeader)
-                    Text("LingoLock schedules a word each hour and brings it back over the next few days. iOS controls the exact update time.")
-                    Text("Choose Again to review a word next hour, or Got it to space out reviews. You can also just read the widget.")
+                    heading("How words change")
+                    Text("Both screens show the same word all day. The next word is scheduled for midnight, though iOS can refresh later. Choose Widget schedule on the main screen for faster changes.")
+                    Text("Practice with Again and Got it whenever you like. Only Hourly review mixes due words into the widget.")
                 }
                 .foregroundStyle(Color.ink)
                 .frame(maxWidth: 540, alignment: .leading)
                 .padding(24)
             }
             .background(Color.paper)
-            .navigationTitle("Add to Lock Screen")
+            .navigationTitle("Add a widget")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }
                 }
             }
         }
+    }
+
+    private func heading(_ title: String) -> some View {
+        Text(title)
+            .font(.system(.title2, design: .serif, weight: .semibold))
+            .accessibilityAddTraits(.isHeader)
     }
 
     private func step(_ number: Int, _ instruction: String) -> some View {
